@@ -405,7 +405,7 @@ export default class Operators extends View {
       if (s.cache?.warm === true && s.cache.exp > now) {
         const d = s.cache.exp - now;
         uplink = span(`uplink ${d >= 3600 ? `${Math.floor(d / 3600)}h${Math.floor((d % 3600) / 60)}m` : d >= 60 ? `${Math.floor(d / 60)}m` : "<1m"}`, d < 60 ? t.blocked : t.dim);
-      } else if (s.cache?.warm != null) uplink = span("uplink lost", t.blocked);
+      } else if (s.cache?.warm != null) uplink = span("uplink lost", mix(t.blocked, t.canvas, 0.2));   // muted: the bright red is for what needs you
       if (uplink) uplink = uplink.id(`op-uplink-${a.address}`).tooltip(cacheTip("UPLINK", s, now));
       const fresh = s.subs && now - (s.subs.at ?? 0) <= SUB_FRESH_S;
       const helpers = fresh ? s.subs.n ?? 0 : 0;
